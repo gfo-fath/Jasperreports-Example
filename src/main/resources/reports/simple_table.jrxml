@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE jasperReport PUBLIC "//JasperReports//DTD Report Design//EN" "http://jasperreports.sourceforge.net/dtds/jasperreport.dtd">
+<jasperReport name="simple_table" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+    <property name="ireport.zoom" value="1.0"/>
+    <property name="ireport.x" value="0"/>
+    <property name="ireport.y" value="0"/>
+    
+    <parameter name="REPORT_TITLE" class="java.lang.String"/>
+    <parameter name="GENERATED_DATE" class="java.util.Date"/>
+    <parameter name="COMPANY_NAME" class="java.lang.String"/>
+    <parameter name="REPORT_TYPE" class="java.lang.String" isForPrompting="false"/>
+    
+    <field name="department" class="java.lang.String"/>
+    <field name="employeeCount" class="java.lang.Integer"/>
+    <field name="averageSalary" class="java.lang.String"/>
+    <field name="minimumSalary" class="java.lang.String"/>
+    <field name="maximumSalary" class="java.lang.String"/>
+    
+    <title>
+        <band height="100">
+            <textField>
+                <reportElement x="0" y="10" width="802" height="30"/>
+                <textElement textAlignment="Center">
+                    <font size="18" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{REPORT_TITLE}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="0" y="45" width="802" height="20"/>
+                <textElement textAlignment="Center">
+                    <font size="12"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{COMPANY_NAME} + " - " + $P{REPORT_TYPE}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="0" y="70" width="802" height="20"/>
+                <textElement textAlignment="Right">
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Generated: " + new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format($P{GENERATED_DATE})]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+    
+    <columnHeader>
+        <band height="25">
+            <staticText>
+                <reportElement x="0" y="0" width="160" height="25" backcolor="#CCCCCC"/>
+                <box>
+                    <pen lineWidth="1.0" lineColor="#000000"/>
+                    <topPen lineWidth="1.0" lineColor="#000000"/>
+                    <leftPen lineWidth="1.0" lineColor="#000000"/>
+                    <bottomPen lineWidth="1.0" lineColor="#000000"/>
+                    <rightPen lineWidth="1.0" lineColor="#000000"/>
+                </box>
+                <textElement textAlignment="Center">
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[Department]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="160" y="0" width="120" height="25" backcolor="#CCCCCC"/>
+                <box>
+                    <pen lineWidth="1.0" lineColor="#000000"/>
+                    <topPen lineWidth="1.0" lineColor="#000000"/>
+                    <leftPen lineWidth="1.0" lineColor="#000000"/>
+                    <bottomPen lineWidth="1.0" lineColor="#000000"/>
+                    <rightPen lineWidth="1.0" lineColor="#000000"/>
+                </box>
+                <textElement textAlignment="Center">
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[Employee Count]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="280" y="0" width="160" height="25" backcolor="#CCCCCC"/>
+                <box>
+                    <pen lineWidth="1.0" lineColor="#000000"/>
+                    <topPen lineWidth="1.0" lineColor="#000000"/>
+                    <leftPen lineWidth="1.0" lineColor="#000000"/>
+                    <bottomPen lineWidth="1.0" lineColor="#000000"/>
+                    <rightPen lineWidth="1.0" lineColor="#000000"/>
+                </box>
+                <textElement textAlignment="Center">
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[Avg Salary]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="440" y="0" width="160" height="25" backcolor="#CCCCCC"/>
+                <box>
+                    <pen lineWidth="1.0" lineColor="#000000"/>
+                    <topPen lineWidth="1.0" lineColor="#000000"/>
+                    <leftPen lineWidth="1.0" lineColor="#000000"/>
+                    <bottomPen lineWidth="1.0" lineColor="#000000"/>
+                    <rightPen lineWidth="1.0" lineColor="#000000"/>
+                </box>
+                <textElement textAlignment="Center">
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[Min Salary]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="600" y="0" width="202" height="25" backcolor="#CCCCCC"/>
+                <box>
+                    <pen lineWidth="1.0" lineColor="#000000"/>
+                    <topPen lineWidth="1.0" lineColor="#000000"/>
+                    <leftPen lineWidth="1.0" lineColor="#000000"/>
+                    <bottomPen lineWidth="1.0" lineColor="#000000"/>
+                    <rightPen lineWidth="1.0" lineColor="#000000"/>
+                </box>
+                <textElement textAlignment="Center">
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[Max Salary]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+    
+    <detail>
+        <band height="25">
+            <textField>
+                <reportElement x="0" y="0" width="160" height="25"/>
+                <box>
+                    <topPen lineWidth="0.5" lineColor="#CCCCCC"/>
+                    <leftPen lineWidth="0.5" lineColor="#CCCCCC"/>
+                    <bottomPen lineWidth="0.5" lineColor="#CCCCCC"/>
+                    <rightPen lineWidth="0.5" lineColor="#CCCCCC"/>
+                </box>
+                <textElement/>
+                <textFieldExpression><![CDATA[$F{department}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="160" y="0" width="120" height="25"/>
+                <box>
+                    <topPen lineWidth="0.5" lineColor="#CCCCCC"/>
+                    <leftPen lineWidth="0.5" lineColor="#CCCCCC"/>
+                    <bottomPen lineWidth="0.5" lineColor="#CCCCCC"/>
+                    <rightPen lineWidth="0.5" lineColor="#CCCCCC"/>
+                </box>
+                <textElement textAlignment="Center"/>
+                <textFieldExpression><![CDATA[$F{employeeCount}]]></textFieldExpression>
+            </textField>
+            <textField pattern="$#,##0.00">
+                <reportElement x="280" y="0" width="160" height="25"/>
+                <box>
+                    <topPen lineWidth="0.5" lineColor="#CCCCCC"/>
+                    <leftPen lineWidth="0.5" lineColor="#CCCCCC"/>
+                    <bottomPen lineWidth="0.5" lineColor="#CCCCCC"/>
+                    <rightPen lineWidth="0.5" lineColor="#CCCCCC"/>
+                </box>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA[$F{averageSalary}]]></textFieldExpression>
+            </textField>
+            <textField pattern="$#,##0.00">
+                <reportElement x="440" y="0" width="160" height="25"/>
+                <box>
+                    <topPen lineWidth="0.5" lineColor="#CCCCCC"/>
+                    <leftPen lineWidth="0.5" lineColor="#CCCCCC"/>
+                    <bottomPen lineWidth="0.5" lineColor="#CCCCCC"/>
+                    <rightPen lineWidth="0.5" lineColor="#CCCCCC"/>
+                </box>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA[$F{minimumSalary}]]></textFieldExpression>
+            </textField>
+            <textField pattern="$#,##0.00">
+                <reportElement x="600" y="0" width="202" height="25"/>
+                <box>
+                    <topPen lineWidth="0.5" lineColor="#CCCCCC"/>
+                    <leftPen lineWidth="0.5" lineColor="#CCCCCC"/>
+                    <bottomPen lineWidth="0.5" lineColor="#CCCCCC"/>
+                    <rightPen lineWidth="0.5" lineColor="#CCCCCC"/>
+                </box>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA[$F{maximumSalary}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+</jasperReport>

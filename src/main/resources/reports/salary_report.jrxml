@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport name="salary_report" 
+                 pageWidth="595" pageHeight="842" 
+                 columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+
+    <parameter name="REPORT_TITLE" class="java.lang.String"/>
+    <parameter name="COMPANY_NAME" class="java.lang.String"/>
+    <parameter name="GENERATED_DATE" class="java.util.Date"/>
+    <parameter name="REPORT_TYPE" class="java.lang.String"/>
+    <parameter name="REPORT_SUBTITLE" class="java.lang.String"/>
+    <parameter name="DEPARTMENT_FILTER" class="java.lang.String"/>
+    <parameter name="SALARY_RANGE" class="java.lang.String"/>
+
+    <field name="id" class="java.lang.Long"/>
+    <field name="name" class="java.lang.String"/>
+    <field name="email" class="java.lang.String"/>
+    <field name="department" class="java.lang.String"/>
+    <field name="salary" class="java.math.BigDecimal"/>
+    <field name="hireDate" class="java.time.LocalDate"/>
+    <field name="position" class="java.lang.String"/>
+
+    <variable name="TOTAL_SALARY" class="java.math.BigDecimal" calculation="Sum">
+        <expression><![CDATA[$F{salary}]]></expression>
+    </variable>
+    <variable name="EMPLOYEE_COUNT" class="java.lang.Integer" calculation="Count">
+        <expression><![CDATA[$F{id}]]></expression>
+    </variable>
+
+    <title>
+        <band height="80">
+            <staticText><reportElement x="0" y="10" width="555" height="30" style="font-size:18;bold:true;text-align:center;color:#1976D2"/><text><![CDATA[SALARY DETAIL REPORT]]></text></staticText>
+            <textField><reportElement x="0" y="45" width="200" height="20" style="font-size:12:bold:true"/><textFieldExpression><![CDATA[$P{COMPANY_NAME}]]></textFieldExpression></textField>
+            <textField><reportElement x="355" y="45" width="200" height="20" style="text-align:right;font-size:10"/><textFieldExpression><![CDATA["Generated: " + new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm").format($P{GENERATED_DATE})]]></textFieldExpression></textField>
+        </band>
+    </title>
+
+    <pageHeader>
+        <band height="40">
+            <textField><reportElement x="0" y="5" width="555" height="25" style="font-size:14:bold:true;color:#1976D2"/><textFieldExpression><![CDATA[$P{REPORT_TITLE}]]></textFieldExpression></textField>
+            <line><reportElement x="0" y="38" width="555" height="1" forecolor="#1565C0"/></line>
+        </band>
+    </pageHeader>
+
+    <columnHeader>
+        <band height="25">
+            <staticText><reportElement x="0" y="0" width="40" height="25" backcolor="#1565C0" forecolor="#FFFFFF" style="bold:true;text-align:center"/><text><![CDATA[ID]]></text></staticText>
+            <staticText><reportElement x="40" y="0" width="100" height="25" backcolor="#1565C0" forecolor="#FFFFFF" style="bold:true;text-align:center"/><text><![CDATA[Name]]></text></staticText>
+            <staticText><reportElement x="140" y="0" width="80" height="25" backcolor="#1565C0" forecolor="#FFFFFF" style="bold:true;text-align:center"/><text><![CDATA[Department]]></text></staticText>
+            <staticText><reportElement x="220" y="0" width="85" height="25" backcolor="#1565C0" forecolor="#FFFFFF" style="bold:true;text-align:center"/><text><![CDATA[Position]]></text></staticText>
+            <staticText><reportElement x="305" y="0" width="95" height="25" backcolor="#1565C0" forecolor="#FFFFFF" style="bold:true;text-align:center"/><text><![CDATA[Salary]]></text></staticText>
+            <staticText><reportElement x="400" y="0" width="75" height="25" backcolor="#1565C0" forecolor="#FFFFFF" style="bold:true;text-align:center"/><text><![CDATA[Hire Date]]></text></staticText>
+            <staticText><reportElement x="475" y="0" width="80" height="25" backcolor="#1565C0" forecolor="#FFFFFF" style="bold:true;text-align:center"/><text><![CDATA[Email]]></text></staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="22">
+            <textField><reportElement x="0" y="0" width="40" height="22" style="text-align:center"/><textFieldExpression><![CDATA[$F{id}]]></textFieldExpression></textField>
+            <textField><reportElement x="40" y="0" width="100" height="22"/><textFieldExpression><![CDATA[$F{name}]]></textFieldExpression></textField>
+            <textField><reportElement x="140" y="0" width="80" height="22"/><textFieldExpression><![CDATA[$F{department}]]></textFieldExpression></textField>
+            <textField><reportElement x="220" y="0" width="85" height="22"/><textFieldExpression><![CDATA[$F{position}]]></textFieldExpression></textField>
+            <textField><reportElement x="305" y="0" width="95" height="22" style="text-align:right"/><textFieldExpression><![CDATA[new java.text.DecimalFormat("$#,##0.00").format($F{salary})]]></textFieldExpression></textField>
+            <textField><reportElement x="400" y="0" width="75" height="22" style="text-align:center"/><textFieldExpression><![CDATA[$F{hireDate} != null ? $F{hireDate}.toString() : "N/A"]]></textFieldExpression></textField>
+            <textField><reportElement x="475" y="0" width="80" height="22"><style font-size="8"/></textFieldExpression><![CDATA[$F{email}]]></textField>
+        </band>
+    </detail>
+
+    <summary>
+        <band height="80">
+            <line><reportElement x="0" y="5" width="555" height="2" forecolor="#1565C0"/></line>
+            <staticText><reportElement x="0" y="15" width="150" height="20" style="font-size:12:bold:true;color:#1976D2"/><text><![CDATA[Summary Statistics:]]></text></staticText>
+            <textField><reportElement x="0" y="40" width="277" height="20"/><textFieldExpression><![CDATA["Total Employees: " + $V{EMPLOYEE_COUNT}]]></textFieldExpression></textField>
+            <textField><reportElement x="278" y="40" width="277" height="20" style="text-align:right"/><textFieldExpression><![CDATA["Total Payroll: " + new java.text.DecimalFormat("$#,##0.00").format($V{TOTAL_SALARY})]]></textFieldExpression></textField>
+        </band>
+    </summary>
+
+</jasperReport>
